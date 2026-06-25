@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frikandellen Eetwedstrijd</title>
+<style>
+body{font-family:Arial,sans-serif;background:#111;color:#fff;margin:0}
+header{background:#f4b400;color:#111;padding:30px;text-align:center}
+main{max-width:700px;margin:30px auto;padding:20px}
+.card{background:#222;padding:20px;border-radius:12px}
+input,button{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:none}
+button{background:#f4b400;font-weight:bold;cursor:pointer}
+.small{color:#ffd966}
+</style>
+</head>
+<body>
+<header>
+<h1>🌭 Frikandellen Eetwedstrijd</h1>
+<p>Schrijf je nu in!</p>
+</header>
+<main>
+<div class="card">
+<h2>Evenement</h2>
+<p><strong>📍 Locatie:</strong> Melder 8, Oeffelt</p>
+<p class="small"><strong>Niet te vergissen met de friettent op Melder 5!</strong></p>
+<p><strong>🕒 Tijd:</strong> Wordt zaterdag bekendgemaakt.</p>
+
+<h2>Inschrijven</h2>
+<form onsubmit="save(event)">
+<input id="naam" placeholder="Naam" required>
+<input id="aantal" type="number" min="1" placeholder="Hoeveel frikandellen denk je op te kunnen?" required>
+<button type="submit">Ik schrijf me in!</button>
+</form>
+
+<h3>Deelnemers</h3>
+<ul id="lijst"></ul>
+</div>
+</main>
+
+<script>
+function render(){
+ const data=JSON.parse(localStorage.getItem('frikandel')||'[]');
+ const ul=document.getElementById('lijst');
+ ul.innerHTML='';
+ data.forEach(d=>{
+   const li=document.createElement('li');
+   li.textContent=`${d.naam} denkt ${d.aantal} frikandellen te eten`;
+   ul.appendChild(li);
+ });
+}
+function save(e){
+ e.preventDefault();
+ const data=JSON.parse(localStorage.getItem('frikandel')||'[]');
+ data.push({naam:naam.value,aantal:aantal.value});
+ localStorage.setItem('frikandel',JSON.stringify(data));
+ alert("Je bent ingeschreven!");
+ e.target.reset();
+ render();
+}
+render();
+</script>
+</body>
+</html>
